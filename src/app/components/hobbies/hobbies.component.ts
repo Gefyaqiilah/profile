@@ -3,9 +3,8 @@ import { NgFor, NgIf } from '@angular/common';
 import hobbiesData from '../../data/hobbies.json';
 
 export interface HobbyMedia {
-  type: 'image' | 'video';
+  type: 'image' | 'gif';
   src: string;
-  poster?: string;
   alt: string;
   caption: string;
 }
