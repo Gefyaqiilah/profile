@@ -1,94 +1,162 @@
-.filters {
+.work-header {
   display: flex;
-  gap: 0.5rem;
   flex-wrap: wrap;
-  margin-bottom: 2.5rem;
-}
-
-.filter-btn {
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--fg-muted);
-  padding: 0.3rem 0.85rem;
-  font-size: 0.75rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-  background: var(--fg);
-  color: var(--bg);
-  border-color: var(--fg);
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  border: 1px solid var(--border);
-}
-
-.project-card {
-  padding: 1.75rem;
-  border: 1px solid transparent;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  transition: background 0.2s ease;
-}
-
-.project-card:hover {
-  background: var(--border);
-}
-
-.card-header {
-  display: flex;
-  align-items: flex-start;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
+  margin-bottom: 3.5rem;
 }
 
-.card-header h3 {
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.card-desc {
-  color: var(--fg-muted);
-  font-size: 0.875rem;
-  line-height: 1.7;
-  flex: 1;
-}
-
-.card-footer {
+.work-filters {
   display: flex;
   align-items: center;
+  gap: 1.5rem;
+  font-size: 13px;
+}
+
+.filter-link {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 0 0 2px 0;
+  color: var(--ink-muted);
+  font-weight: 400;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.filter-link:hover {
+  color: var(--ink);
+}
+
+.filter-link.is-active {
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom-color: var(--ink);
+}
+
+/* Shakuro-inspired Staggered 2-Column Editorial Showcase */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4.5rem;
+  row-gap: 5rem;
+  align-items: start;
+}
+
+.showcase-item.is-offset {
+  margin-top: 6rem;
+}
+
+.showcase-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1.5rem;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-item:hover .showcase-media {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(10, 10, 10, 0.08);
+}
+
+.showcase-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-item:hover .showcase-media img {
+  transform: scale(1.03);
+}
+
+.showcase-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.showcase-copy.has-top-rule {
+  padding-top: 1.375rem;
+  border-top: 1px solid var(--line);
+}
+
+.showcase-title-row {
+  display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: auto;
 }
 
-.tag-list {
+.work-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.work-category {
+  font-size: 12px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.work-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.work-footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
 }
 
-.card-links {
+.work-stack {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.work-links {
   display: flex;
   gap: 1rem;
-  font-size: 0.75rem;
-  color: var(--fg-muted);
+  font-size: 13px;
+  color: var(--ink);
 }
 
-.card-links a:hover {
-  color: var(--fg);
+@media (prefers-reduced-motion: reduce) {
+  .showcase-media,
+  .showcase-media img {
+    transition: none;
+  }
+
+  .showcase-item:hover .showcase-media,
+  .showcase-item:hover .showcase-media img {
+    transform: none;
+  }
 }
 
-@media (max-width: 640px) {
-  .projects-grid {
+@media (max-width: 760px) {
+  .work-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .showcase-grid {
     grid-template-columns: 1fr;
+    row-gap: 3rem;
+  }
+
+  .showcase-item.is-offset {
+    margin-top: 0;
   }
 }

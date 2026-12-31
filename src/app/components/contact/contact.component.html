@@ -1,57 +1,94 @@
-<section id="contact">
+<section id="contact" class="section-block">
   <div class="container">
-    <p class="section-label">Contact</p>
-
-    <div class="contact-layout">
-      <div class="contact-info">
-        <h2>Let's work together.</h2>
-        <p>
-          Have a project in mind? Want to collaborate? Or just want to say hello?
-          Feel free to reach out — I usually respond within a day.
+    <div class="contact-grid">
+      <div class="contact-intro">
+        <h2 class="section-heading">Contact me</h2>
+        <p class="contact-copy">
+          Whether it's a role, a project idea, a quick question, or just saying hi, feel free to email me or leave a short note here. I usually reply within a day.
         </p>
-        <div class="contact-links mono">
-          <a href="mailto:gefyaqiilah26&#64;gmail.com">gefyaqiilah26&#64;gmail.com</a>
-          <a href="https://github.com/Gefyaqiilah" target="_blank" rel="noopener">GitHub</a>
+        <div class="contact-links">
+          <a href="mailto:gefyaqiilah26&#64;gmail.com" class="text-link link-primary">gefyaqiilah26&#64;gmail.com</a>
+          <a href="https://github.com/Gefyaqiilah" target="_blank" rel="noopener noreferrer" class="text-link">GitHub &nearr;</a>
         </div>
       </div>
 
       <div class="contact-form-wrap">
-        <div *ngIf="!submitted">
-          <form (ngSubmit)="onSubmit()" #f="ngForm">
-            <div class="form-group">
-              <label class="mono" for="name">Name</label>
-              <input id="name" type="text" [(ngModel)]="form.name" name="name" required placeholder="Your name" />
-            </div>
-            <div class="form-group">
-              <label class="mono" for="email">Email</label>
-              <input id="email" type="email" [(ngModel)]="form.email" name="email" required placeholder="your@email.com" />
-            </div>
-            <div class="form-group">
-              <label class="mono">Type</label>
-              <div class="radio-group">
-                <label class="radio-label">
-                  <input type="radio" [(ngModel)]="form.type" name="type" value="message" />
-                  <span>Message</span>
-                </label>
-                <label class="radio-label">
-                  <input type="radio" [(ngModel)]="form.type" name="type" value="cv" />
-                  <span>Request CV</span>
-                </label>
-              </div>
-            </div>
-            <div class="form-group" *ngIf="!isCV">
-              <label class="mono" for="message">Message</label>
-              <textarea id="message" [(ngModel)]="form.message" name="message" rows="4" [required]="!isCV" placeholder="Tell me about your project..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" [disabled]="f.invalid || sending">
-              {{ sending ? 'Sending...' : (isCV ? 'Request CV' : 'Send Message') }}
-            </button>
-          </form>
-        </div>
+        <form *ngIf="!submitted" (ngSubmit)="onSubmit()" #f="ngForm" class="contact-form">
+          <div class="field-group">
+            <label class="field-label" for="contact-name">Name</label>
+            <input
+              id="contact-name"
+              type="text"
+              class="underline-input"
+              [(ngModel)]="form.name"
+              name="name"
+              required
+              placeholder="Your name"
+            />
+          </div>
 
-        <div class="success" *ngIf="submitted">
-          <p>{{ isCV ? 'CV request received — I\'ll send it to you shortly.' : 'Message sent — I\'ll get back to you soon.' }}</p>
-          <button class="btn" (click)="reset()">Send another</button>
+          <div class="field-group">
+            <label class="field-label" for="contact-email">Email</label>
+            <input
+              id="contact-email"
+              type="email"
+              class="underline-input"
+              [(ngModel)]="form.email"
+              name="email"
+              required
+              email
+              placeholder="your@email.com"
+            />
+          </div>
+
+          <div class="mode-toggle" role="radiogroup" aria-label="Inquiry type">
+            <button
+              type="button"
+              role="radio"
+              [attr.aria-checked]="!isCV"
+              class="mode-link"
+              [class.is-active]="!isCV"
+              (click)="setType('message')"
+            >
+              Write a message
+            </button>
+            <button
+              type="button"
+              role="radio"
+              [attr.aria-checked]="isCV"
+              class="mode-link"
+              [class.is-active]="isCV"
+              (click)="setType('cv')"
+            >
+              Request CV
+            </button>
+          </div>
+
+          <div class="field-group" *ngIf="!isCV">
+            <label class="field-label" for="contact-message">Note</label>
+            <textarea
+              id="contact-message"
+              class="underline-input note-textarea"
+              [(ngModel)]="form.message"
+              name="message"
+              rows="3"
+              [required]="!isCV"
+              placeholder="Tell me briefly what you have in mind..."
+            ></textarea>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="text-action" [disabled]="f.invalid || sending">
+              {{ sending ? 'Opening mail...' : (isCV ? 'Request CV →' : 'Send message →') }}
+            </button>
+          </div>
+        </form>
+
+        <div *ngIf="submitted" class="submitted-state">
+          <p>
+            {{ isCV ? 'Your email app should open with the CV request ready. I will reply shortly.' : 'Your email app should open with your note ready. I will get back to you soon.' }}
+          </p>
+          <button type="button" class="text-action" (click)="reset()">Send another note &rarr;</button>
         </div>
       </div>
     </div>

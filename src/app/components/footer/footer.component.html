@@ -1,9 +1,8 @@
-<footer>
-  <div class="container footer-inner">
-    <span class="mono">© {{ year }} Gefy Aqiilah Aqshal</span>
-    <div class="footer-links mono">
-      <a href="https://github.com/Gefyaqiilah" target="_blank" rel="noopener">GitHub</a>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-row">
+      <span>&copy; {{ year }} Gefy Aqiilah Aqshal</span>
+      <a href="#top" class="top-link" (click)="scrollToTop($event)">Top &uarr;</a>
     </div>
-    <button class="scroll-top-btn mono" (click)="scrollToTop()" aria-label="Scroll to top">↑ top</button>
   </div>
 </footer>

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "gym",
+    "label": "Gym",
+    "note": "Training at the gym keeps my head clear after long coding sessions. Showing up consistently here feels a lot like building good software.",
+    "media": [
+      {
+        "type": "image",
+        "src": "",
+        "alt": "Gym training photo",
+        "caption": "Morning training session"
+      },
+      {
+        "type": "video",
+        "src": "",
+        "poster": "",
+        "alt": "Gym workout video 1",
+        "caption": "Strength set clip"
+      },
+      {
+        "type": "video",
+        "src": "",
+        "poster": "",
+        "alt": "Gym workout video 2",
+        "caption": "Training routine clip"
+      }
+    ]
+  }
+]

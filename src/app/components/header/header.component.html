@@ -1,22 +1,37 @@
-<header [class.scrolled]="scrolled">
-  <div class="container header-inner">
-    <nav class="nav-desktop">
-      <a *ngFor="let link of navLinks" [href]="link.href">{{ link.label }}</a>
-    </nav>
+<header class="site-header">
+  <div class="container">
+    <div class="header-bar">
+      <a href="#top" class="brand" (click)="closeMenu()">Gefy</a>
 
-    <div class="header-actions">
-      <button class="theme-toggle" (click)="toggleTheme()"
-        [attr.aria-label]="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
-        <span *ngIf="!isDark">&#9788;</span>
-        <span *ngIf="isDark">&#9790;</span>
-      </button>
-      <button class="menu-btn" (click)="toggleMenu()" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a *ngFor="let link of navLinks" [href]="link.href" class="nav-link">{{ link.label }}</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        [attr.aria-expanded]="menuOpen"
+        aria-controls="mobile-menu-panel"
+        (click)="toggleMenu()"
+      >
+        {{ menuOpen ? 'Close' : 'Menu' }}
       </button>
     </div>
-  </div>
 
-  <div class="mobile-menu" *ngIf="menuOpen">
-    <a *ngFor="let link of navLinks" [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+    <nav
+      id="mobile-menu-panel"
+      class="nav-mobile"
+      [class.is-open]="menuOpen"
+      aria-label="Mobile navigation"
+    >
+      <a
+        *ngFor="let link of navLinks"
+        [href]="link.href"
+        class="mobile-nav-link"
+        (click)="closeMenu()"
+      >
+        {{ link.label }}
+      </a>
+    </nav>
   </div>
 </header>

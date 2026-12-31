@@ -1,0 +1,27 @@
+<section id="writing" class="section-block">
+  <div class="container">
+    <div class="writing-header">
+      <h2 class="section-heading">Writing</h2>
+    </div>
+
+    <div *ngIf="articles.length > 0; else emptyState" class="writing-list">
+      <a
+        *ngFor="let article of articles"
+        [href]="article.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="writing-row"
+      >
+        <span class="writing-date">{{ article.date }}</span>
+        <span class="writing-title">{{ article.title }}</span>
+        <span class="writing-platform">{{ article.platform }} &nearr;</span>
+      </a>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="writing-empty">
+        <p>Notes and articles coming soon.</p>
+      </div>
+    </ng-template>
+  </div>
+</section>

@@ -1,33 +1,28 @@
-<section id="experience">
+<section id="experience" class="section-block">
   <div class="container">
-    <p class="section-label">Experience</p>
+    <h2 class="section-heading exp-heading">Experience</h2>
 
-    <div class="timeline">
-      <div class="timeline-item" *ngFor="let exp of experiences" [class.open]="exp.open">
-        <button class="timeline-header" (click)="toggle(exp)">
-          <div class="timeline-meta">
-            <span class="role">{{ exp.role }}</span>
-            <span class="company mono">{{ exp.company }}</span>
-          </div>
-          <div class="timeline-right">
-            <span class="period mono">{{ exp.period }}</span>
-            <span class="chevron">{{ exp.open ? '−' : '+' }}</span>
-          </div>
-        </button>
-        <div class="timeline-body" *ngIf="exp.open">
-          <p>{{ exp.description }}</p>
-          <div class="tag-list">
-            <span class="tag" *ngFor="let t of exp.tags">{{ t }}</span>
-          </div>
-        </div>
+    <div class="exp-grid">
+      <div class="exp-meta">
+        <div class="exp-period">March 2021 to Present</div>
+        <div class="exp-company">Asa Ren Global Nusantara</div>
+        <div class="exp-location">Bandung, Indonesia</div>
+        <p class="exp-award">Overall Best Employee in Tech Division (2023)</p>
       </div>
-    </div>
 
-    <div class="achievements">
-      <p class="section-label" style="margin-top: 3rem;">Key Achievements</p>
-      <div class="achievement" *ngFor="let a of achievements">
-        <span class="ach-marker mono">→</span>
-        <p>{{ a }}</p>
+      <div class="exp-body">
+        <div>
+          <h3 class="exp-role">Fullstack Developer</h3>
+          <p class="exp-summary">
+            Lead end-to-end delivery across web, mobile, and backend services. Collaborate on system analysis during grooming, represent engineering with external partners, write technical documentation, work closely with UI/UX, and manage iOS and Android app store releases.
+          </p>
+        </div>
+
+        <div class="tools-list">
+          <p *ngFor="let group of toolGroups" class="tool-line">
+            <span class="tool-label">{{ group.label }}:</span> {{ group.items.join(' · ') }}
+          </p>
+        </div>
       </div>
     </div>
   </div>

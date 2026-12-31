@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
 
-interface Project {
+export interface Project {
   title: string;
   description: string;
   tags: string[];
   category: 'Web' | 'Mobile' | 'Backend';
+  image?: string;
+  imageAlt?: string;
   demo?: string;
   repo?: string;
 }
@@ -18,43 +20,43 @@ interface Project {
   styleUrl: './projects.component.css'
 })
 export class ProjectsComponent {
-  filters = ['All', 'Web', 'Mobile', 'Backend'];
-  activeFilter = 'All';
+  filters = ['All', 'Web', 'Mobile', 'Backend'] as const;
+  activeFilter: (typeof this.filters)[number] = 'All';
 
   projects: Project[] = [
     {
       title: 'AI Assistant Chat',
-      description: 'Contributed to system architecture and backend integration for an AI-powered assistant chat. Ensured smooth interaction flow between AI models and end users while improving reliability and UX.',
+      description: 'System architecture and GraphQL integration for Asa Ren\'s AI assistant, keeping model responses reliable and conversational flow smooth.',
       tags: ['Node.js', 'NestJS', 'GraphQL'],
       category: 'Backend',
     },
     {
       title: 'Health Tracker Feature',
-      description: 'Built a complex health-tracker feature that processes large volumes of data at scale. Overcame multiple technical challenges to ensure reliable performance under load.',
+      description: 'High-volume health-tracking workflow built to ingest and render large datasets reliably under production load.',
       tags: ['Angular', 'Node.js', 'AWS Lambda'],
       category: 'Web',
     },
     {
       title: 'CRM Web Application',
-      description: 'Internal CRM platform for managing customer relationships and business workflows. Built with Angular for a responsive, real-time interface connected to a NestJS backend.',
+      description: 'Internal customer relationship and workflow platform pairing a real-time Angular UI with a NestJS GraphQL API.',
       tags: ['Angular', 'TypeScript', 'NestJS', 'GraphQL'],
       category: 'Web',
     },
     {
       title: 'Company Profile Website',
-      description: 'Public-facing company profile website with a clean design and fast load times. Delivered as a Vue.js SPA with a headless CMS integration.',
-      tags: ['Vue.js', 'TypeScript'],
+      description: 'Fast public-facing company site built as a Vue.js single-page application integrated with a headless CMS.',
+      tags: ['Vue.js', 'TypeScript', 'Headless CMS'],
       category: 'Web',
     },
     {
       title: 'Hybrid Mobile App',
-      description: 'Cross-platform mobile application deployed to both iOS and Android using Ionic and Capacitor. Responsible for end-to-end development and app store release.',
+      description: 'Cross-platform iOS and Android application built with Ionic and Capacitor, owned end to end through store releases.',
       tags: ['Ionic', 'Angular', 'Capacitor'],
       category: 'Mobile',
     },
     {
       title: 'Microservices Backend',
-      description: 'Designed and developed backend services using a microservices architecture with AWS Lambda functions, enabling scalable and independently deployable modules.',
+      description: 'Modular serverless backend built on AWS Lambda and GraphQL so services scale and deploy independently.',
       tags: ['Node.js', 'AWS Lambda', 'GraphQL'],
       category: 'Backend',
     },
@@ -65,7 +67,7 @@ export class ProjectsComponent {
     return this.projects.filter(p => p.category === this.activeFilter);
   }
 
-  setFilter(filter: string) {
+  setFilter(filter: (typeof this.filters)[number]) {
     this.activeFilter = filter;
   }
 }

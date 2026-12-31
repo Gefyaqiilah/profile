@@ -1,0 +1,91 @@
+<div class="email-fab-root">
+  <div
+    id="email-composer-popover"
+    class="email-popover"
+    [class.is-closed]="!isOpen"
+    role="dialog"
+    aria-label="Email Gefy"
+    [attr.aria-hidden]="!isOpen"
+  >
+    <div class="popover-header">
+      <div>
+        <div class="popover-title">Email Gefy</div>
+        <div class="popover-sub">{{ emailAddress }}</div>
+      </div>
+      <button type="button" class="close-btn" (click)="close()" aria-label="Close email composer">
+        Close
+      </button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #emailForm="ngForm" class="popover-form">
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="name"
+        required
+        placeholder="Your name"
+        class="popover-input"
+        aria-label="Your name"
+      />
+      <input
+        type="text"
+        name="subject"
+        [(ngModel)]="subject"
+        required
+        placeholder="Subject (e.g. Role, project, or CV request)"
+        class="popover-input"
+        aria-label="Subject"
+      />
+      <textarea
+        name="body"
+        [(ngModel)]="body"
+        required
+        rows="3"
+        placeholder="Write your email..."
+        class="popover-input popover-textarea"
+        aria-label="Email message"
+      ></textarea>
+
+      <div class="popover-actions">
+        <button type="button" class="copy-btn" (click)="copyEmail()">
+          {{ copied ? 'Copied!' : 'Copy email' }}
+        </button>
+        <button type="submit" class="send-link" [disabled]="emailForm.invalid">
+          Send email &rarr;
+        </button>
+      </div>
+
+      <p *ngIf="sentHint" class="sent-hint">
+        Opening your email app addressed to {{ emailAddress }}.
+      </p>
+    </form>
+  </div>
+
+  <button
+    type="button"
+    class="email-fab-btn"
+    aria-label="Send an email to Gefy"
+    aria-controls="email-composer-popover"
+    [attr.aria-expanded]="isOpen"
+    (click)="toggle()"
+  >
+    <svg class="fab-ring" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <path id="emailFabRingPath" d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+      </defs>
+      <text fill="#9ca3af" font-size="7.6" font-weight="500" letter-spacing="2.3">
+        <textPath href="#emailFabRingPath" startOffset="0%">SEND AN EMAIL · EMAIL GEFY · </textPath>
+      </text>
+    </svg>
+
+    <span class="fab-core">
+      <svg *ngIf="!isOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 7 9 6 9-6" />
+      </svg>
+      <svg *ngIf="isOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </span>
+  </button>
+</div>

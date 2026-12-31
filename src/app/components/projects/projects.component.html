@@ -1,34 +1,54 @@
-<section id="projects">
+<section id="work" class="section-block">
   <div class="container">
-    <p class="section-label">Projects</p>
-
-    <div class="filters">
-      <button
-        *ngFor="let f of filters"
-        class="filter-btn mono"
-        [class.active]="activeFilter === f"
-        (click)="setFilter(f)">
-        {{ f }}
-      </button>
+    <div class="work-header">
+      <h2 class="section-heading">Selected Work</h2>
+      <div class="work-filters" role="tablist" aria-label="Filter projects by category">
+        <button
+          *ngFor="let filter of filters"
+          type="button"
+          role="tab"
+          class="filter-link"
+          [class.is-active]="activeFilter === filter"
+          [attr.aria-selected]="activeFilter === filter"
+          (click)="setFilter(filter)"
+        >
+          {{ filter }}
+        </button>
+      </div>
     </div>
 
-    <div class="projects-grid">
-      <div class="project-card" *ngFor="let p of filtered">
-        <div class="card-header">
-          <h3>{{ p.title }}</h3>
-          <span class="tag">{{ p.category }}</span>
+    <div class="showcase-grid">
+      <article
+        *ngFor="let project of filtered; let i = index"
+        class="showcase-item"
+        [class.is-offset]="i % 2 === 1"
+      >
+        <div *ngIf="project.image" class="showcase-media">
+          <img
+            [src]="project.image"
+            [alt]="project.imageAlt || project.title"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-        <p class="card-desc">{{ p.description }}</p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag" *ngFor="let t of p.tags">{{ t }}</span>
+
+        <div class="showcase-copy" [class.has-top-rule]="!project.image">
+          <div class="showcase-title-row">
+            <h3 class="work-title">{{ project.title }}</h3>
+            <span class="work-category">{{ project.category }}</span>
           </div>
-          <div class="card-links mono">
-            <a *ngIf="p.demo" [href]="p.demo" target="_blank" rel="noopener">Demo</a>
-            <a *ngIf="p.repo" [href]="p.repo" target="_blank" rel="noopener">Repo</a>
+
+          <p class="work-desc">{{ project.description }}</p>
+
+          <div class="work-footer">
+            <span class="work-stack">{{ project.tags.join(' · ') }}</span>
+            <span *ngIf="project.demo || project.repo" class="work-links">
+              <a *ngIf="project.demo" [href]="project.demo" target="_blank" rel="noopener noreferrer" class="text-link">Live &nearr;</a>
+              <a *ngIf="project.repo" [href]="project.repo" target="_blank" rel="noopener noreferrer" class="text-link">Code &nearr;</a>
+            </span>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>

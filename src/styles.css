@@ -1,4 +1,4 @@
-/* ─── Reset & Base ─────────────────────────────────────────────── */
+/* Base Reset & v4 Airy Monochrome Gallery System */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -7,20 +7,12 @@
 
 :root {
   --bg: #ffffff;
-  --bg-contrast: #09090b;
-  --fg: #09090b;
-  --fg-muted: #71717a;
-  --border: #e4e4e7;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-}
-
-[data-theme="dark"] {
-  --bg: #09090b;
-  --bg-contrast: #ffffff;
-  --fg: #fafafa;
-  --fg-muted: #a1a1aa;
-  --border: #27272a;
+  --bg-subtle: #f4f5f7;
+  --ink: #0a0a0a;
+  --ink-muted: #666666;
+  --line: #e6e7ea;
+  --input-line: #d4d6db;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 html {
@@ -30,17 +22,16 @@ html {
 body {
   font-family: var(--font-sans);
   background-color: var(--bg);
-  color: var(--fg);
-  transition: background-color 0.3s ease, color 0.3s ease;
-  line-height: 1.6;
+  color: var(--ink);
+  line-height: 1.68;
   font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* ─── Typography ───────────────────────────────────────────────── */
-h1, h2, h3, h4 {
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+::selection {
+  background-color: var(--ink);
+  color: var(--bg);
 }
 
 a {
@@ -48,86 +39,81 @@ a {
   text-decoration: none;
 }
 
-code, .mono {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
 }
 
-/* ─── Layout ────────────────────────────────────────────────────── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Shared Airy Gallery Container */
 .container {
   width: 100%;
-  max-width: 720px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 3rem;
 }
 
-section {
-  border-top: 1px solid var(--border);
-  padding: 4rem 0;
+.section-block {
+  border-top: 1px solid var(--line);
+  padding: 6.5rem 0;
 }
 
-/* ─── Section Label ─────────────────────────────────────────────── */
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--fg-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 2rem;
+.section-heading {
+  font-size: clamp(1.625rem, 2.5vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-/* ─── Buttons ────────────────────────────────────────────────────── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1.25rem;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--fg);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
+/* Quiet Underlined Text Links (Zero Bulky Buttons) */
+.text-link {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 150ms ease;
+}
+
+.text-link:hover {
+  opacity: 0.55;
+}
+
+.text-action {
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--ink);
+  padding: 0 0 2px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: opacity 150ms ease;
 }
 
-.btn:hover {
-  background: var(--fg);
-  color: var(--bg);
-  border-color: var(--fg);
+.text-action:hover:not(:disabled) {
+  opacity: 0.55;
 }
 
-.btn-primary {
-  background: var(--fg);
-  color: var(--bg);
-  border-color: var(--fg);
+.text-action:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
 }
 
-.btn-primary:hover {
-  opacity: 0.8;
-}
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1.25rem;
+  }
 
-/* ─── Tags / Badges ──────────────────────────────────────────────── */
-.tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  padding: 0.2rem 0.6rem;
-  border: 1px solid var(--border);
-  color: var(--fg-muted);
-  white-space: nowrap;
+  .section-block {
+    padding: 4rem 0;
+  }
 }
-
-/* ─── Fade-in animation ──────────────────────────────────────────── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.fade-up {
-  animation: fadeUp 0.6s ease forwards;
-}
-
-/* ─── Scrollbar ──────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); }

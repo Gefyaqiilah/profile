@@ -1,0 +1,98 @@
+<section id="hobbies" class="section-block" *ngIf="slides.length > 0">
+  <div class="container">
+    <div class="hobbies-header">
+      <h2 class="section-heading">Outside work</h2>
+
+      <div class="hobbies-controls" *ngIf="slides.length > 1">
+        <div class="hobby-tabs" role="tablist" aria-label="Hobbies">
+          <button
+            *ngFor="let slide of slides; let i = index"
+            type="button"
+            role="tab"
+            class="hobby-tab"
+            [class.is-active]="activeIndex === i"
+            [attr.aria-selected]="activeIndex === i"
+            (click)="select(i)"
+          >
+            {{ slide.label }}
+          </button>
+        </div>
+
+        <span class="controls-sep" aria-hidden="true">|</span>
+
+        <div class="slider-nav">
+          <button type="button" class="arrow-btn" (click)="prev()" aria-label="Previous hobby">&larr;</button>
+          <span class="slider-counter">{{ activeIndex + 1 }} / {{ slides.length }}</span>
+          <button type="button" class="arrow-btn" (click)="next()" aria-label="Next hobby">&rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hobby-note">{{ activeSlide.note }}</p>
+
+    <div class="slider-viewport">
+      <div class="slider-track" [style.transform]="'translateX(-' + (activeIndex * 100) + '%)'">
+        <div *ngFor="let slide of slides" class="hobby-slide">
+
+          <!-- Lead Item (Photo) -->
+          <figure class="photo-figure photo-lead" tabindex="0" *ngIf="slide.media[0] as lead">
+            <div class="photo-frame aspect-lead">
+              <ng-container *ngIf="lead.src; else leadPlaceholder">
+                <img *ngIf="lead.type === 'image'" [src]="lead.src" [alt]="lead.alt" loading="lazy" />
+                <video
+                  *ngIf="lead.type === 'video'"
+                  [src]="lead.src"
+                  [poster]="lead.poster || ''"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  [attr.aria-label]="lead.alt"
+                ></video>
+              </ng-container>
+              <ng-template #leadPlaceholder>
+                <div class="photo-placeholder">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>
+                  </svg>
+                  <span>Photo: {{ lead.caption }}</span>
+                </div>
+              </ng-template>
+            </div>
+            <figcaption class="photo-caption">{{ lead.caption }}</figcaption>
+          </figure>
+
+          <!-- Secondary Stack (2 Videos) -->
+          <div class="photo-secondary-stack">
+            <figure class="photo-figure" tabindex="0" *ngFor="let item of slide.media.slice(1, 3)">
+              <div class="photo-frame aspect-secondary">
+                <ng-container *ngIf="item.src; else itemPlaceholder">
+                  <img *ngIf="item.type === 'image'" [src]="item.src" [alt]="item.alt" loading="lazy" />
+                  <video
+                    *ngIf="item.type === 'video'"
+                    [src]="item.src"
+                    [poster]="item.poster || ''"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    [attr.aria-label]="item.alt"
+                  ></video>
+                </ng-container>
+                <ng-template #itemPlaceholder>
+                  <div class="photo-placeholder">
+                    <svg *ngIf="item.type === 'video'" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"/>
+                      <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <span>{{ item.type === 'video' ? 'Video: ' : 'Photo: ' }}{{ item.caption }}</span>
+                  </div>
+                </ng-template>
+              </div>
+              <figcaption class="photo-caption">{{ item.caption }}</figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
